@@ -1,7 +1,5 @@
 import { GraphQLClient } from "graphql-request";
 import { fetchWrapper } from "./fetch-wrappers";
-import { createClient } from "graphql-ws";
-
 export const API_URL = "https://api.crm.refime.dev";
 export const WC_URL = "wss://api.crm.refime.dev/graphql";
 
@@ -17,4 +15,4 @@ export const client = new GraphQLClient(API_URL,{
     }
 })
 
-export const wsClient = typeof window !=="undefined" ? UNSAFE_createClientRoutes()
+export const wsClient = typeof window !=="undefined" ? UNSAFE_createClientRoutes(): null;
