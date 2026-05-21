@@ -43,6 +43,9 @@ import {
 } from "./pages/categories";
 import { Login } from "./pages/login";
 
+import { dataProvider, liveProvider } from "./providers";
+
+
 function App() {
   const { isLoading, user, logout, getIdTokenClaims } = useAuth0();
 
@@ -87,7 +90,7 @@ function App() {
             logout: true,
           };
         }
-      } catch (error: any) {
+      } catch (error:any) {
         return {
           authenticated: false,
           error: new Error(error),
@@ -115,13 +118,13 @@ function App() {
           <AntdApp>
             <DevtoolsProvider>
               <Refine
-                // dataProvider={dataProvider(gqlClient)}
-                // liveProvider={liveProvider(wsClient)}
+                dataProvider={dataProvider}
+                liveProvider={liveProvider}
                 notificationProvider={useNotificationProvider}
                 routerProvider={routerProvider}
                 authProvider={authProvider}
                 resources={[
-                  {
+                  { 
                     name: "blog_posts",
                     list: "/blog-posts",
                     create: "/blog-posts/create",
