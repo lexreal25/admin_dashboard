@@ -1,7 +1,6 @@
 import {AuthProvider} from "@refinedev/core";
 
 import {API_URL, dataProvider } from "./data";
-import { redirect } from "react-router";
 
 
 export const authCredentials = {
