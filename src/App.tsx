@@ -1,9 +1,7 @@
 import "@ant-design/v5-patch-for-react-19";
-import {
-  Authenticated,
-  AuthProvider,
-  Refine,
-} from "@refinedev/core";
+import "antd/dist/reset.css";
+
+import { Authenticated, AuthProvider, Refine } from "@refinedev/core";
 import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 
 import { useNotificationProvider } from "@refinedev/antd";
@@ -17,13 +15,15 @@ import routerProvider, {
   UnsavedChangesNotifier,
 } from "@refinedev/react-router";
 
-import { App as AntdApp, Layout } from "antd";
+import { App as AntdApp } from "antd";
+
 import axios from "axios";
-import { BrowserRouter, Outlet, Route, Routes } from "react-router";
+import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
 
 import { dataProvider, liveProvider } from "./providers";
 
 import { Home, Login, Register, ForgotPassword } from "./pages";
+import { Layout } from "./components/layout";
 
 function App() {
   const { isLoading, user, logout, getIdTokenClaims } = useAuth0();
@@ -48,6 +48,7 @@ function App() {
       console.error(error);
       return { error };
     },
+
     check: async () => {
       try {
         const token = await getIdTokenClaims();
@@ -78,6 +79,7 @@ function App() {
         };
       }
     },
+
     getPermissions: async () => null,
     getIdentity: async () => {
       if (user) {
@@ -108,24 +110,25 @@ function App() {
             }}
           >
             <Routes>
-              {/* <Route index element={<WelcomePage />} /> */}
               <Route path="/register" element={<Register />} />
               <Route path="/login" element={<Login />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
 
               <Route
                 element={
-                  <Authenticated
-                    key="authenticated-layout"
-                    fallback={<CatchAllNavigate to="/login" />}
-                  >
-                    <Layout>
+                  // <Authenticated
+                  //   key="authenticated-layout"
+                  //   fallback={<CatchAllNavigate to="/login" />}
+                  // >
+                    
+                  // </Authenticated>
+                  <Layout>
                       <Outlet />
                     </Layout>
-                  </Authenticated>
                 }
-              />
-              <Route index element={<Home />} />
+              >
+                <Route index element={<Home />} />
+              </Route>
             </Routes>
 
             <RefineKbar />
@@ -139,4 +142,3 @@ function App() {
 }
 
 export default App;
-

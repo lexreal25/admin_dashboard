@@ -1,12 +1,11 @@
-import type { PropsWithChildren } from "react";
 import { ThemedLayout, ThemedTitle } from "@refinedev/antd";
 import { Header } from "./header";
 
-export const Layout = ({ children }: PropsWithChildren) => {
+export const Layout = ({ children }: React.PropsWithChildren) => {
   return (
-    <ThemedLayout 
-    Header={Header}
-    Title = {(titleProps) => <ThemedTitle {...titleProps} />}
+    <ThemedLayout
+      Header={() => <Header/>}
+      Title={({ collapsed}) =>(<ThemedTitle  collapsed={collapsed} text="EASY MANAGER"/>)}
     >
       {children}
     </ThemedLayout>
